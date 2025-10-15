@@ -5454,3 +5454,12 @@ ol.carousel-indicators { list-style: none; }
 article, aside, details, figcaption, figure, footer, header, hgroup, main, menu, nav, section, summary{
   display:block;
 }
+
+em.placeholder {
+  display: unset;
+  min-height: unset;
+  vertical-align: unset;
+  cursor: unset;
+  background-color: unset;
+  opacity: unset;
+}
