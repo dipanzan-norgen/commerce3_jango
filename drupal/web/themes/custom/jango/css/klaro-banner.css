@@ -1,0 +1,136 @@
+/* Full-width banner at bottom */
+.klaro .cookie-notice {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 1em 2em !important;
+  box-sizing: border-box !important;
+  z-index: 9999 !important;
+
+  background-color: #002b5c !important; /* dull dark blue */
+  color: #ffffff !important;            /* white text */
+  font-size: 1rem !important;
+}
+
+/* White text everywhere inside */
+.klaro .cookie-notice,
+.klaro .cookie-notice * {
+  color: #ffffff !important;
+}
+
+/* Flex layout for content + buttons */
+.klaro .cookie-notice .content {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+}
+
+/* Buttons: white border by default, dark blue text */
+.klaro .cookie-notice .klaro-buttons button,
+.klaro .cookie-notice .klaro-buttons button.klaro-accept,
+.klaro .cookie-notice .klaro-buttons button.klaro-decline {
+  background: #ffffff !important;         /* keep background white */
+  color: #002b5c !important;             /* text dark blue */
+  border: 2px solid #ffffff !important;  /* white border */
+  padding: 0.5em 1em !important;
+  border-radius: 3px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+/* Hover: text turns black, keep border white */
+.klaro .cookie-notice .klaro-buttons button:hover,
+.klaro .cookie-notice .klaro-buttons button.klaro-accept:hover,
+.klaro .cookie-notice .klaro-buttons button.klaro-decline:hover {
+  color: #000000 !important;            /* black text on hover */
+  background: #ffffff !important;       /* keep background white */
+  border-color: #ffffff !important;     /* keep border white */
+}
+
+/* force zoho chat to go behind the cookie banner */
+html body .zsiq_custommain, html body .zsiq_floatmain{
+  z-index:999!important;
+}
+/* Override the banner styling */
+html .klaro .cookie-notice:not(.cookie-modal-notice) .cn-body .cn-buttons button.cm-btn{
+  margin:0px;
+}
+html .klaro .cookie-notice:not(.cookie-modal-notice) .cn-body .cn-buttons button.cm-btn.cm-btn-danger{
+  background-color: transparent;
+  border-color: transparent;
+}
+html .klaro .cookie-notice:not(.cookie-modal-notice) .cn-body .cn-buttons button.cm-btn.cm-btn-success{
+  background-color: white;
+  border-color: white;
+  color:var(--norgen-primary-blue-dark)!important;
+}
+html .klaro .cookie-notice:not(.cookie-modal-notice) .cn-body .cn-buttons button.cm-btn:focus,
+html .klaro .cookie-notice:not(.cookie-modal-notice) .cn-body .cn-buttons button.cm-btn:focus-visible{
+  outline:1px solid white;
+}
+html .klaro .cookie-notice:not(.cookie-modal-notice) .cn-body .cn-ok a, .klaro .cookie-notice:not(.cookie-modal-notice) .cn-body .cn-ok div{
+  margin-top:0px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+html .klaro .cookie-notice:not(.cookie-modal-notice) .cn-body .cn-ok{
+  margin-top:0px;
+}
+html .klaro.klaro-close-enabled p#id-cookie-notice{
+  margin:0px 0px 0px 0px;
+}
+/* Add a cookie icon */
+p#id-cookie-notice:before {
+  content: '\f564';
+  font-size: 24px;
+  margin-right: 10px;
+  font-family: "Font Awesome 5 Free";
+  color: white;
+  font-weight: 900;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+html .klaro .cookie-notice:not(.cookie-modal-notice) .cn-body{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0px 0px 0px 0px;
+  justify-content: space-between;
+}
+html .klaro .cookie-notice:not(.cookie-modal-notice){
+  width: calc(100% - 20px) !important;
+  max-width:1440px!important;
+  margin: auto !important;
+  border-radius: 10px !important;
+  bottom: 10px !important;
+}
+html #klaro .klaro .cookie-notice:focus, html #klaro .klaro .cookie-notice:focus-visible{
+  outline:none;
+  box-shadow:0 4px 6px 0 rgba(0,0,0,.2),5px 5px 10px 0 rgba(0,0,0,.19);
+}
+html #klaro .klaro .cookie-notice a{
+  text-decoration:underline;
+}
+@media only screen and (max-width:1024px){
+  html .klaro .cookie-notice:not(.cookie-modal-notice){
+    width: calc(100% - 20px) !important;
+    max-width:1440px!important;
+    margin: auto !important;
+    border-radius: 10px !important;
+    bottom: 10px !important;
+  }
+}
+@media only screen and (max-width:767px){
+  html .klaro .cookie-notice:not(.cookie-modal-notice) .cn-body{
+    flex-wrap:wrap;
+  }
+}
